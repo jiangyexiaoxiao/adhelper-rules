@@ -1,6 +1,6 @@
 {
-  "version": "0.16.40",
-  "version_code": 99,
-  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.40.apk",
-  "note": "0.16.40; close the swipe-ad stats loop: confirm a landscape Hongguo swipe when every baseline ad marker disappears (27->23 nodes no longer blocks CONFIRMED); add desc 9..14 + visible clickable as structural fallback for shop-card ads; verified on device: help_records #287 SWIPE_UP CONFIRMED latency 1864ms"
+  "version": "0.16.41",
+  "version_code": 100,
+  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.41.apk",
+  "note": "0.16.41; continuous interstitial monitoring: default Hongguo, user-selected apps are polled while foreground; unselected apps only get launch-window open-ad detection; idle frames are filtered by ad markers/swipe evidence, countdown digits alone no longer dispatch"
 }
