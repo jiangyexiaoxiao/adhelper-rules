@@ -1,6 +1,7 @@
 {
-  "version": "0.16.45",
-  "version_code": 104,
-  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.45.apk",
-  "note": "0.16.45; global accent color polish: settings buttons, switches/radios/seekbar, home today card gradient + metrics, stats charts/top5/range buttons/numbers all follow the selected accent; charts and top5 bars stay in the same accent family in light/dark mode"
+  "version": "0.16.46",
+  "version_code": 105,
+  "download_url": "https://37kzviu0cvn1jof20zi.traesite.cn/download/AdHelper-0.16.46.apk",
+  "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
+  "note": "0.16.46; in-app update: prompt with official site, confirm before update, auto-download APK, verify package/version/signature, then open the system installer; site version and download page synced with app releases"
 }
