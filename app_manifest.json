@@ -1,6 +1,6 @@
 {
-  "version": "0.16.43",
-  "version_code": 102,
-  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.43.apk",
-  "note": "0.16.43; tablet TB371FC landscape Hongguo interstitial faster path: tablet idle poll 2000ms -> 500ms, ad poll 300ms, skip 3s settle for large text-free shell, swipe gesture 800ms -> 500ms; phone unchanged"
+  "version": "0.16.45",
+  "version_code": 104,
+  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.45.apk",
+  "note": "0.16.45; global accent color polish: settings buttons, switches/radios/seekbar, home today card gradient + metrics, stats charts/top5/range buttons/numbers all follow the selected accent; charts and top5 bars stay in the same accent family in light/dark mode"
 }
