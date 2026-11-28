@@ -1,6 +1,6 @@
 {
-  "version": "0.16.42",
-  "version_code": 101,
-  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.42.apk",
-  "note": "0.16.42; tablet TB371FC landscape Hongguo interstitial: large text-free SurfaceView shell (170 nodes, 6 visible) and interactive game ads (58 clickable but only 1 visible) are recognized and swiped; phone path unchanged"
+  "version": "0.16.43",
+  "version_code": 102,
+  "download_url": "https://fastly.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.16.43.apk",
+  "note": "0.16.43; tablet TB371FC landscape Hongguo interstitial faster path: tablet idle poll 2000ms -> 500ms, ad poll 300ms, skip 3s settle for large text-free shell, swipe gesture 800ms -> 500ms; phone unchanged"
 }
