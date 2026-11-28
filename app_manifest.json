@@ -1,7 +1,7 @@
 {
-  "version": "0.16.46",
-  "version_code": 105,
-  "download_url": "https://37kzviu0cvn1jof20zi.traesite.cn/download/AdHelper-0.16.46.apk",
+  "version": "0.16.47",
+  "version_code": 106,
+  "download_url": "https://37kzviu0cvn1jof20zi.traesite.cn/download/AdHelper-0.16.47.apk",
   "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
-  "note": "0.16.46; in-app update: prompt with official site, confirm before update, auto-download APK, verify package/version/signature, then open the system installer; site version and download page synced with app releases"
+  "note": "0.16.47; site manifest is the primary app update source; in-app prompt, auto-download, package/version/signature verification, then system installer"
 }
