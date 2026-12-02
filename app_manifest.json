@@ -1,7 +1,7 @@
 {
-  "version": "0.16.47",
-  "version_code": 106,
-  "download_url": "https://37kzviu0cvn1jof20zi.traesite.cn/download/AdHelper-0.16.47.apk",
+  "version": "0.17.00",
+  "version_code": 107,
+  "download_url": "https://raw.githubusercontent.com/jiangyexiaoxiao/adhelper-rules/main/AdHelper-0.17.00.apk",
   "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
-  "note": "0.16.47; site manifest is the primary app update source; in-app prompt, auto-download, package/version/signature verification, then system installer"
+  "note": "0.17.00; 新增后台保护锁，前台服务常驻；GitHub raw 为主下载地址"
 }
