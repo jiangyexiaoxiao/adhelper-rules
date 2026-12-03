@@ -15,10 +15,10 @@
 | `app_manifest.json` | App 版本清单：`version`、`version_code`、`download_url`、`site_url`、`note`。设置页“检查 App 更新”读取。 | 必须在根目录，App 按固定文件名请求 |
 | `rules_manifest.json` | 规则清单：版本、规则体文件名、SHA-256、字节数、最低 App 版本。 | 必须在根目录 |
 | `rules_override.json` | 真正的云端规则体，当前 `0.17.00`，6 条规则，18,555 字节。 | 必须在根目录；`rules_manifest.file` 是相对文件名，不能带目录 |
-| `AdHelper-0.16.xx.apk` | 历史版本安装包，共 21 个，从 0.16.11 到 0.16.47；用于回滚、备查和旧清单的下载地址。 | 保留在根目录，移动会让旧版本下载链接失效 |
+| `AdHelper-0.17.xx.apk` | 当前与历史版本安装包（含 0.17.00 / 0.17.01），用于回滚、备查和旧清单的下载地址。 | 保留在根目录，移动会让旧版本下载链接失效 |
 | `README.md` | 本说明 | — |
 
-当前 `app_manifest.json` 的 `download_url` 指向官网 APK，所以本仓库里的 `AdHelper-0.16.47.apk` 是备份，不是主下载入口。
+当前 `app_manifest.json` 指向本仓库 `AdHelper-0.17.01.apk` 的 jsDelivr 地址；官网清单仍是第一源，本仓库是回退源。
 
 ## 为什么根目录是扁平的
 
@@ -42,7 +42,7 @@ App 的地址拼接规则是 `base + "/" + 固定文件名`，例如：
 
 ### App 版本更新
 
-1. 构建新 APK，上传到官网 `download/`。
+1. 构建新 APK，上传官网 `download/`；若官网暂不可用，至少把 APK 放到本仓库根目录，并把清单指向 jsDelivr。
 2. 更新官网 `app_manifest.json` 和首页版本号。
 3. 同步本仓库 `app_manifest.json`，作为官网失败时的回退清单。
 4. 旧 APK 不要删，保留回滚能力。

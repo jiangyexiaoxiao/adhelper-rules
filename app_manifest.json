@@ -1,7 +1,7 @@
 {
-  "version": "0.17.00",
-  "version_code": 107,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.00.apk",
+  "version": "0.17.01",
+  "version_code": 108,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.01.apk",
   "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
-  "note": "0.17.00; 新增后台保护锁，前台服务常驻；多源清单与下载回退"
+  "note": "0.17.01; 修复红果短剧开屏漏跳；关闭红果每日无开屏门禁"
 }
