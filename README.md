@@ -1,4 +1,4 @@
-﻿# 广告小帮手 云端规则与更新分发仓
+# 广告小帮手 云端规则与更新分发仓
 
 这个仓库是 App 的**运行时分发目录**，不是源码仓库。App 通过 HTTPS 读取根目录下的 JSON；这里没有图片、测试截图或测试记录。
 
@@ -15,10 +15,10 @@
 | `app_manifest.json` | App 版本清单：`version`、`version_code`、`download_url`、`site_url`、`note`。设置页“检查 App 更新”读取。 | 必须在根目录，App 按固定文件名请求 |
 | `rules_manifest.json` | 规则清单：版本、规则体文件名、SHA-256、字节数、最低 App 版本。 | 必须在根目录 |
 | `rules_override.json` | 真正的云端规则体，当前 `0.17.00`，6 条规则，18,555 字节。 | 必须在根目录；`rules_manifest.file` 是相对文件名，不能带目录 |
-| `AdHelper-0.17.xx.apk` | 当前与历史版本安装包（含 0.17.00 / 0.17.01 / 0.17.02），用于回滚、备查和旧清单的下载地址。 | 保留在根目录，移动会让旧版本下载链接失效 |
+| `AdHelper-0.17.xx.apk` | 当前与历史版本安装包（含 0.17.00 / 0.17.01 / 0.17.02 / 0.17.03），用于回滚、备查和旧清单的下载地址。 | 保留在根目录，移动会让旧版本下载链接失效 |
 | `README.md` | 本说明 | — |
 
-当前 `app_manifest.json` 指向本仓库 `AdHelper-0.17.02.apk` 的 jsDelivr 地址；官网清单仍是第一源，本仓库是回退源。
+当前 `app_manifest.json` 指向本仓库 `AdHelper-0.17.03.apk` 的 jsDelivr 地址；官网清单仍是第一源，本仓库是回退源。
 
 ## 为什么根目录是扁平的
 
@@ -52,3 +52,4 @@ App 的地址拼接规则是 `base + "/" + 固定文件名`，例如：
 - 不要把源码、截图、UI dump、测试日志放进这个仓库；它们属于 `AdHelperApp` 的 `docs/testing/`。
 - 不要移动三个 JSON 或历史 APK 的位置。
 - 修改 JSON 后必须保证 `rules_manifest.version`、`rules_override.version` 一致，SHA-256 和 `size` 对得上，否则 App 会拒收。
+

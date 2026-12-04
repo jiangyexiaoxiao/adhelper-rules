@@ -1,7 +1,7 @@
 {
-  "version": "0.17.02",
-  "version_code": 109,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.02.apk",
+  "version": "0.17.03",
+  "version_code": 110,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.03.apk",
   "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
-  "note": "0.17.02; 修复 QQ邮箱开屏「跳过 >」漏跳；设置页降噪：自动学习移入高级，诊断日志移入遇到问题，隐私声明移入关于"
+  "note": "0.17.03; 设置页重排：卡片/开关/按钮统一间距，修正前后矛盾的功能描述；外观扩充 16 套配色、自定义背景落盘持久化、背景主色调提取；浅色主题遮罩改为白色提亮，标题不再压暗"
 }
