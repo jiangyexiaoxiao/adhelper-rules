@@ -1,6 +1,6 @@
 {
-  "version": "0.17.04",
-  "version_code": 111,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.04.apk",
-  "note": "0.17.04; 新增「功能面板透明度」全局滑杆（30%–100%，默认 82%），统一控制首页、统计、设置、外观页卡片和底部导航底色，背景图不再被整块遮死；文字与图标保持不透明，无自定义背景时自动回退 100% 实心面板"
+  "version": "0.17.05",
+  "version_code": 112,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.05.apk",
+  "note": "0.17.05; 新增「自动检查更新通知」闭环：冷启动自动检查发现新版本时发送系统通知，点通知直接进入设置页更新区块并自动开始下载，经包名/版本/签名三重校验后拉起系统安装器，一键完成升级；设置页新增「发现新版本时通知我」开关（默认开），手动检查路径行为不变"
 }
