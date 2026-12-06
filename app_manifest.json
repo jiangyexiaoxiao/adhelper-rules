@@ -1,7 +1,6 @@
 {
-  "version": "0.17.03",
-  "version_code": 110,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.03.apk",
-  "site_url": "https://37kzviu0cvn1jof20zi.traesite.cn/",
-  "note": "0.17.03; 设置页重排：卡片/开关/按钮统一间距，修正前后矛盾的功能描述；外观扩充 16 套配色、自定义背景落盘持久化、背景主色调提取；浅色主题遮罩改为白色提亮，标题不再压暗"
+  "version": "0.17.04",
+  "version_code": 111,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.04.apk",
+  "note": "0.17.04; 新增「功能面板透明度」全局滑杆（30%–100%，默认 82%），统一控制首页、统计、设置、外观页卡片和底部导航底色，背景图不再被整块遮死；文字与图标保持不透明，无自定义背景时自动回退 100% 实心面板"
 }
