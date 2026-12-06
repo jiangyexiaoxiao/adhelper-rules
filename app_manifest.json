@@ -1,6 +1,6 @@
 {
-  "version": "0.17.06",
-  "version_code": 113,
+  "version": "0.17.05",
+  "version_code": 112,
   "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.05.apk",
-  "note": "0.17.06; 自动更新通知联调测试（下载仍指向 0.17.05 APK）"
+  "note": "0.17.05; 自动检查发现新版本后发系统通知，点通知直达设置页并一键下载安装；首次启动申请 Android 13+ 通知权限；修复官网清单滞后导致更新被吞（官网→raw→CDN 取最高版本）；平板颜色模板自适应 8 列"
 }
