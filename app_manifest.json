@@ -1,6 +1,6 @@
 {
-  "version": "0.17.06",
-  "version_code": 113,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.06.apk",
-  "note": "0.17.06; 设置页合并更新检查：一个「检查更新」按钮同时并行检查 App 版本与规则版本，不再单独提供「检查规则更新」入口；保留自动检查通知、Android 13+ 权限申请、官网滞后修复与平板 8 列颜色模板"
+  "version": "0.17.07",
+  "version_code": 114,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.07.apk",
+  "note": "0.17.07; 修复先开红果再切到 AdHelper（含系统权限弹窗）后返回时广告识别失效（前台会话/上滑锁/两帧计数未重置、轮询活动根可能仍指向自家窗口）；视频类插播广告冷识别从 3~4 秒降到约 1~2 秒（同窗口不再误静置 2.5 秒，手机正常页轮询 1.2 秒、广告期 300ms、两帧确认 0.6 秒）；轮询兜底只认 active 窗口，避免手势落到 AdHelper"
 }
