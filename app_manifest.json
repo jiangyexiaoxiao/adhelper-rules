@@ -1,6 +1,6 @@
 {
-  "version": "0.17.08",
-  "version_code": 115,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.08.apk",
-  "note": "0.17.08; 修复横屏倒计时广告识别不到秒数而连续滑动的问题：增强秒/s/sec解析，红果倒计时帧优先等待；删除无效的后台保护锁开关、前台服务与常驻通知"
+  "version": "0.17.09",
+  "version_code": 116,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.09.apk",
+  "note": "0.17.09; 倒计时等待升级为同广告短会话，自绘秒数短暂丢失时不提前滑动；支持中文秒数，切换窗口或秒数异常变长时重新计时"
 }
