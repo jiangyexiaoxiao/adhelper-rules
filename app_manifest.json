@@ -1,6 +1,6 @@
 {
-  "version": "0.17.09",
-  "version_code": 116,
-  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.09.apk",
-  "note": "0.17.09; 倒计时等待升级为同广告短会话，自绘秒数短暂丢失时不提前滑动；支持中文秒数，切换窗口或秒数异常变长时重新计时"
+  "version": "0.17.12",
+  "version_code": 119,
+  "download_url": "https://cdn.jsdelivr.net/gh/jiangyexiaoxiao/adhelper-rules@main/AdHelper-0.17.12.apk",
+  "note": "0.17.12; 汽水音乐签到/会员/免费听弹窗保守关闭，播放流信息流广告强证据下滑；汽水加入持续检测默认名单，应用选择支持按包名搜索"
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.17.00",
-  "updated": "2026-11-17",
+  "version": "0.17.12",
+  "updated": "2026-12-16",
   "defaults": {
     "matchTimeMs": 3000,
     "actionMaximum": 1,
@@ -396,7 +396,7 @@
     },
     {
       "id": "hongguo_c_countdown",
-      "name": "红果-C类倒计时（安静等待→已可关闭时点自动关闭）",
+      "name": "红果-C类倒计时（安静等待→倒计时结束上滑）",
       "enabled": true,
       "priority": 20,
       "scope": {
@@ -406,7 +406,7 @@
         "windowTypes": ["APPLICATION"]
       },
       "guard": {
-        "requiredMarkers": ["秒后继续", "秒可关闭", "倒计时", "广告", "剩余"],
+        "requiredMarkers": ["秒后继续", "秒可关闭", "倒计时", "广告", "剩余", "上滑继续"],
         "markerMode": "ANY",
         "requireNonSystemWindow": true,
         "requireNonIme": true,
@@ -414,17 +414,17 @@
         "forbiddenWhenNoMarker": ["评论", "选集", "倍速", "弹幕"]
       },
       "selector": {
-        "textContains": ["秒后可关闭", "关闭"],
-        "descContains": ["关闭广告"],
+        "textContains": ["上滑继续", "滑动继续", "上滑"],
+        "descContains": ["滑动继续"],
         "maxTextLength": 16,
         "visibleToUser": true,
         "target": "MATCHED_NODE_OR_CLICKABLE_ANCESTOR"
       },
-      "decision": { "adType": "COUNTDOWN_AD", "action": "WAIT_THEN_CLICK_CLOSE", "scene": "COUNTDOWN" },
+      "decision": { "adType": "COUNTDOWN_AD", "action": "SWIPE_UP", "scene": "COUNTDOWN" },
       "gate": { "matchTimeMs": 3000, "actionMaximum": 1 },
       "verify": {
-        "expectGoneMarkers": ["秒后继续", "秒可关闭", "广告"],
-        "checkDelayMs": 500,
+        "expectGoneMarkers": ["秒后继续", "秒可关闭", "倒计时", "上滑继续", "滑动继续"],
+        "checkDelayMs": 800,
         "maxChecks": 3,
         "onFailure": "DIAG_ONLY"
       },
@@ -437,39 +437,55 @@
       "recall": {
         "enabled": true,
         "mode": "SEQUENTIAL",
-        "maxCandidates": 2,
-        "maxAttempts": 2,
+        "maxCandidates": 3,
+        "maxAttempts": 1,
         "perCandidateMaxChecks": 3,
         "retryDelayMs": 300,
         "stopOnFirstConfirmed": true,
         "candidates": [
           {
-            "kind": "CLOSE_TEXT",
+            "kind": "SELF_DRAWN_SWIPE",
+            "priority": 120,
+            "scene": "COUNTDOWN",
+            "requireStructureChange": true,
+            "target": {
+              "requireVisibleToUser": true,
+              "maxWidthRatio": 0.12,
+              "maxHeightRatio": 0.08,
+              "allowedRegions": ["BOTTOM_RIGHT"],
+              "allowClickAdBody": false,
+              "requireClickableOrAncestor": false,
+              "maxAncestorDepth": 6
+            }
+          },
+          {
+            "kind": "TEXT_ANCHOR",
             "priority": 100,
             "scene": "COUNTDOWN",
-            "words": ["关闭", "×", "X", "跳过广告"],
-            "maxTextLength": 10,
+            "words": ["上滑继续", "滑动继续", "上滑"],
+            "maxTextLength": 12,
             "requireAdMarker": true,
             "target": {
               "requireVisibleToUser": true,
-              "maxWidthRatio": 0.15,
-              "maxHeightRatio": 0.10,
-              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT"],
+              "maxWidthRatio": 0.25,
+              "maxHeightRatio": 0.15,
+              "allowedRegions": ["BOTTOM_RIGHT", "BOTTOM_LEFT"],
               "allowClickAdBody": false,
               "requireClickableOrAncestor": true,
               "maxAncestorDepth": 6
             }
           },
           {
-            "kind": "VIEW_ID_SUFFIX",
+            "kind": "CLICKABLE_ANCESTOR",
             "priority": 80,
             "scene": "COUNTDOWN",
-            "suffixes": ["countdown_close", "iv_close", "btn_close"],
+            "viewIds": ["swipe_guide_container", "swipe_continue"],
+            "requireAdMarker": true,
             "target": {
               "requireVisibleToUser": true,
-              "maxWidthRatio": 0.15,
-              "maxHeightRatio": 0.10,
-              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT"],
+              "maxWidthRatio": 0.25,
+              "maxHeightRatio": 0.15,
+              "allowedRegions": ["BOTTOM_RIGHT", "BOTTOM_LEFT", "CENTER_SMALL"],
               "allowClickAdBody": false,
               "requireClickableOrAncestor": true,
               "maxAncestorDepth": 6
@@ -555,6 +571,174 @@
           }
         ]
       }
+    },
+    {
+      "id": "luna_dialog_close_builtin",
+      "name": "汽水音乐-会员福利签到弹窗关闭",
+      "enabled": true,
+      "priority": 30,
+      "scope": {
+        "apps": ["com.luna.music"],
+        "appPrefixes": [],
+        "excludeApps": [],
+        "windowTypes": ["APPLICATION"]
+      },
+      "guard": {
+        "requiredMarkers": ["LUNA_MODAL_DIALOG"],
+        "markerMode": "ANY",
+        "requireNonSystemWindow": true,
+        "requireNonIme": true,
+        "requireMasterSwitch": true,
+        "forbiddenWhenNoMarker": []
+      },
+      "selector": {
+        "viewIds": [],
+        "viewIdSuffixes": [],
+        "textContains": [],
+        "descContains": [],
+        "maxTextLength": 10,
+        "visibleToUser": true,
+        "target": "MATCHED_NODE_OR_CLICKABLE_ANCESTOR"
+      },
+      "decision": {
+        "adType": "SMALL_WINDOW_AD",
+        "action": "CLICK_CLOSE",
+        "scene": "SMALL_WINDOW"
+      },
+      "gate": { "matchTimeMs": 3000, "actionMaximum": 1 },
+      "verify": {
+        "expectGoneMarkers": ["LUNA_MODAL_DIALOG"],
+        "checkDelayMs": 500,
+        "maxChecks": 3,
+        "onFailure": "DIAG_ONLY"
+      },
+      "recall": {
+        "enabled": true,
+        "mode": "SEQUENTIAL",
+        "maxCandidates": 3,
+        "maxAttempts": 2,
+        "perCandidateMaxChecks": 3,
+        "retryDelayMs": 300,
+        "stopOnFirstConfirmed": true,
+        "candidates": [
+          {
+            "kind": "VIEW_ID_SUFFIX",
+            "priority": 100,
+            "scene": "SMALL_WINDOW",
+            "suffixes": ["view_close", "dialog_close", "iv_close", "btn_close", "close"],
+            "requireAdMarker": true,
+            "target": {
+              "requireVisibleToUser": true,
+              "maxWidthRatio": 0.15,
+              "maxHeightRatio": 0.10,
+              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT", "BOTTOM_RIGHT", "BOTTOM_LEFT", "CENTER_SMALL"],
+              "allowClickAdBody": false,
+              "requireClickableOrAncestor": true,
+              "maxAncestorDepth": 6
+            }
+          },
+          {
+            "kind": "LUNA_DIALOG_CLOSE",
+            "priority": 90,
+            "scene": "SMALL_WINDOW",
+            "requireStructureChange": true,
+            "target": {
+              "requireVisibleToUser": true,
+              "maxWidthRatio": 0.15,
+              "maxHeightRatio": 0.10,
+              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT", "BOTTOM_RIGHT", "BOTTOM_LEFT", "CENTER_SMALL"],
+              "allowClickAdBody": false,
+              "requireClickableOrAncestor": false,
+              "maxAncestorDepth": 6
+            }
+          },
+          {
+            "kind": "DESC_ANCHOR",
+            "priority": 80,
+            "scene": "SMALL_WINDOW",
+            "words": ["关闭"],
+            "maxTextLength": 10,
+            "requireAdMarker": true,
+            "target": {
+              "requireVisibleToUser": true,
+              "maxWidthRatio": 0.15,
+              "maxHeightRatio": 0.10,
+              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT", "BOTTOM_RIGHT", "BOTTOM_LEFT", "CENTER_SMALL"],
+              "allowClickAdBody": false,
+              "requireClickableOrAncestor": true,
+              "maxAncestorDepth": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "luna_feed_swipe_down_builtin",
+      "name": "汽水音乐-信息流广告下滑退出",
+      "enabled": true,
+      "priority": 31,
+      "scope": {
+        "apps": ["com.luna.music"],
+        "appPrefixes": [],
+        "excludeApps": [],
+        "windowTypes": ["APPLICATION"]
+      },
+      "guard": {
+        "requiredMarkers": ["LUNA_FEED_AD"],
+        "markerMode": "ANY",
+        "requireNonSystemWindow": true,
+        "requireNonIme": true,
+        "requireMasterSwitch": true,
+        "forbiddenWhenNoMarker": []
+      },
+      "selector": {
+        "viewIds": [],
+        "viewIdSuffixes": [],
+        "textContains": [],
+        "descContains": [],
+        "maxTextLength": 10,
+        "visibleToUser": true,
+        "target": "MATCHED_NODE_OR_CLICKABLE_ANCESTOR"
+      },
+      "decision": {
+        "adType": "SWIPE_GUIDE_AD",
+        "action": "SWIPE_DOWN",
+        "scene": "SWIPE_GUIDE"
+      },
+      "gate": { "matchTimeMs": 3000, "actionMaximum": 1 },
+      "verify": {
+        "expectGoneMarkers": ["LUNA_FEED_AD"],
+        "checkDelayMs": 1000,
+        "maxChecks": 3,
+        "onFailure": "DIAG_ONLY"
+      },
+      "recall": {
+        "enabled": true,
+        "mode": "SEQUENTIAL",
+        "maxCandidates": 1,
+        "maxAttempts": 1,
+        "perCandidateMaxChecks": 1,
+        "retryDelayMs": 500,
+        "stopOnFirstConfirmed": true,
+        "candidates": [
+          {
+            "kind": "LUNA_FEED_SWIPE",
+            "priority": 90,
+            "scene": "SWIPE_GUIDE",
+            "requireStructureChange": true,
+            "target": {
+              "requireVisibleToUser": true,
+              "maxWidthRatio": 0.15,
+              "maxHeightRatio": 0.10,
+              "allowedRegions": ["TOP_RIGHT", "TOP_LEFT", "BOTTOM_RIGHT", "BOTTOM_LEFT", "CENTER_SMALL"],
+              "allowClickAdBody": false,
+              "requireClickableOrAncestor": false,
+              "maxAncestorDepth": 6
+            }
+          }
+        ]
+      }
     }
   ]
 }
+

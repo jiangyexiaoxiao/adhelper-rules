@@ -1,8 +1,8 @@
 {
-  "version": "0.17.00",
+  "version": "0.17.12",
   "file": "rules_override.json",
-  "sha256": "sha256:e9afcc7d72fe2a291ca0d612a22fbd7bdf87ce03cc057f4caeefffd14bcd1146",
-  "min_app": "0.16.00",
-  "size": 18555,
-  "note": "0.17.00 rules; raw source health degradation"
+  "sha256": "sha256:38ecfee9ae96faa7833fe2a2d3b850a885e19113a796ed2bce31b09792860e4a",
+  "min_app": "0.17.12",
+  "size": 25189,
+  "note": "0.17.12 rules; 汽水音乐弹窗关闭、信息流下滑与持续检测适配"
 }
